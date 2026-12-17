@@ -13,3 +13,5 @@ htmlcov/
 .idea/
 .vscode/
 api-analyzer.md
+report.txt
+report.md
