@@ -1,4 +1,4 @@
-from analyzer.domain import Endpoint, Finding
+from analyzer.domain import Endpoint, Finding, Parameter
 from analyzer.ports import ReportFormatter
 
 
@@ -8,7 +8,16 @@ class TableReportFormatter(ReportFormatter):
         endpoints: list[Endpoint],
         findings: list[Finding],
     ) -> str:
-        headers = ("METHOD", "PATH", "HANDLER", "AUTH", "ROLES", "HIDDEN", "SOURCE")
+        headers = (
+            "METHOD",
+            "PATH",
+            "HANDLER",
+            "AUTH",
+            "ROLES",
+            "HIDDEN",
+            "PARAMETERS (name:location:type:required)",
+            "SOURCE",
+        )
         rows = [headers, *(_row(endpoint) for endpoint in endpoints)]
         widths = [
             max(len(row[column]) for row in rows)
@@ -33,5 +42,10 @@ def _row(endpoint: Endpoint) -> tuple[str, ...]:
         str(endpoint.auth),
         ",".join(endpoint.roles) or "-",
         str(endpoint.hidden),
+        ",".join(_parameter(parameter) for parameter in endpoint.parameters) or "-",
         f"{endpoint.source.file}:{endpoint.source.line}",
     )
+
+
+def _parameter(parameter: Parameter) -> str:
+    return f"{parameter.name}:{parameter.location}:{parameter.type}:{parameter.required}"

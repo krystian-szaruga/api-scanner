@@ -12,6 +12,6 @@ htmlcov/
 .env
 .idea/
 .vscode/
-api-analyzer.md
+docs/
 report.txt
 report.md
